@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulbahor onam</title>
+<meta property="og:title" content="Gulbahor onam"><meta property="og:description" content="sizga bir gapim bor">
+<meta name="theme-color" content="#24020f">
+<link rel="stylesheet" id="gf">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#24020f;color:#fff;font:17px/1.45 "Nunito Sans",system-ui,sans-serif;overflow:hidden}
+h1,#name,#say b,#big{font-family:Cormorant,"Noto Serif Display","Noto Serif Georgian","Noto Serif Armenian","Noto Serif Hebrew","Noto Naskh Arabic","Noto Serif Devanagari","Noto Serif Bengali","Noto Serif Tamil","Noto Serif Thai","Noto Serif KR","Noto Serif JP","Noto Serif SC",serif;font-weight:600}h1,#name,#say .it{font-style:italic}
+#stage{position:relative;height:100%;overflow:hidden;background:radial-gradient(circle at calc(50% - var(--side,0px)/2) var(--cy,40%),#c20a40 0,#7d0530 32%,#42041d 62%,#24020f 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#intro{position:absolute;inset:0 0 auto;height:calc(var(--cy,40%)*2);width:calc(100% - var(--side,0px));border:0;padding:16px;cursor:pointer;color:#fff;background:radial-gradient(circle at 50% 50%,#42041dd9 0,#42041d00 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font:700 19px/1.3 "Nunito Sans",system-ui,sans-serif;transition:opacity .8s}
+h1,#name{margin:0;font-size:clamp(46px,13.5vw,78px);line-height:1.05;text-align:center;text-shadow:0 2px 30px #42041d}
+#intro em,#intro span,#big b{font-family:Cormorant,"Noto Serif",Georgia,serif;font-style:italic;font-weight:600}#intro em{font-size:25px}
+#intro span{margin-top:14px;padding:12px 38px 15px;border-radius:40px;background:#e81f5a;font-size:27px;line-height:1.1;box-shadow:0 8px 34px #ff3d6e77;animation:beat 1.6s ease-in-out infinite}
+#intro.go{opacity:0;pointer-events:none}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.06)}40%{transform:scale(1.01)}}
+#name{position:absolute;left:0;right:var(--side,0px);top:var(--cy,40%);transform:translateY(-50%) scale(.92);opacity:0;transition:opacity 1s,transform 1.6s;pointer-events:none;padding:0 12px}
+#name small{display:block;font-size:clamp(21px,6vw,34px);line-height:1.3;margin-top:8px}
+#name.on{opacity:1;transform:translateY(-50%)}
+#big{position:absolute;left:0;right:var(--side,0px);top:var(--cy,40%);transform:translateY(-50%);text-align:center;pointer-events:none;padding:0 12px;opacity:0;transition:opacity .6s}
+#big.on{opacity:1}#big b{display:block;font-size:clamp(38px,11vw,78px);line-height:1.12;text-wrap:balance;margin-bottom:8px;text-shadow:0 2px 26px #42041d,0 0 60px #42041d}#big b:not(.it){font-style:normal;font-family:inherit;font-size:clamp(32px,9vw,60px);line-height:1.35}
+#big span{font-size:19px;color:#ffd3df;text-shadow:0 1px 12px #42041d}
+#snd{position:absolute;z-index:3;top:12px;right:12px;width:48px;height:48px;border:0;border-radius:24px;background:#42041d88;cursor:pointer;padding:11px}#snd[hidden]{display:none}
+#snd path{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#snd[aria-pressed=true] .x,#snd[aria-pressed=false] .w{display:none}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:0 16px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#foot>:not(#say){pointer-events:auto}
+#say{margin-right:var(--side,0px)!important;opacity:0;transition:opacity 1s 1s;margin:0;text-align:center;min-height:76px}
+#foot.on #say{opacity:1}
+#say b{display:block;font-size:clamp(23px,6.6vw,32px);line-height:1.3}
+#stage.fly #say{opacity:0;transition-delay:0s}
+#say span{color:#ffc9d8}
+
+:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media(max-height:640px){#intro{gap:6px}#intro span{margin-top:6px;padding:8px 30px 11px;font-size:23px}#say{min-height:66px}#say b{font-size:28px}}
+
+@media(prefers-reduced-motion:reduce){#intro span{animation:none}}
+</style></head><body>
+<main id="stage">
+<canvas id="c" role="img" aria-label="40 tildagi mehr so‘zlaridan tuzilgan aylanuvchi yurak"></canvas>
+<div id="name" aria-hidden="true">Gulbahor onam<small>Jannatim onam</small></div>
+<div id="big" aria-live="off"></div>
+<div id="foot"><p id="say"></p>
+
+
+</div>
+<button id="intro"><h1>Gulbahor onam</h1><em>sizga bir gapim bor</em><span>Ochish</span></button>
+<button id="snd" type="button" aria-label="Musiqa" aria-pressed="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><path class="w" d="M15.500 9q2.500 3 0 6M18.300 6.500q4.700 5.500 0 11"/><path class="x" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+</main>
+<audio id="au" loop preload="auto"></audio>
+<script>{
+const D=`Jannatim onam|o‘zbekcha|
+My heaven, Mom|inglizcha|
+Мама, мой рай|ruscha|
+Cennetim annem|turkcha|
+أمي جنتي|arabcha|
+Maman, mon paradis|fransuzcha|
+Mamá, mi paraíso|ispancha|
+엄마는 나의 천국|koreyscha|
+Mamma, il mio paradiso|italyancha|
+Жаннатым анам|qozoqcha|
+Mama, mein Paradies|nemischa|
+مادرم، بهشت من|forscha|
+माँ, मेरी जन्नत|hindcha|
+お母さんは私の天国|yaponcha|
+Бейишим апам|qirg‘izcha|
+妈妈，我的天堂|xitoycha|
+Модарам, биҳишти ман|tojikcha|
+Μαμά, παράδεισέ μου|yunoncha|
+Jennetim ejem|turkmancha|
+დედა, ჩემო სამოთხევ|gruzincha|
+Cənnətim anam|ozarbayjoncha|
+Մայրիկ, իմ դրախտ|armancha|
+Mãe, meu paraíso|portugalcha|
+Мамо, мій раю|ukraincha|
+Mamo, mój raju|polyakcha|
+Maminko, můj ráji|chexcha|
+Anyukám, a mennyországom|vengercha|
+Mamă, raiul meu|rumincha|
+Äiti, paratiisini|fincha|
+Mamma, mitt paradis|shvedcha|
+Mamma, paradiset mitt|norvegcha|
+Mama, mijn paradijs|gollandcha|
+Mẹ là thiên đường của con|vyetnamcha|
+แม่คือสวรรค์ของลูก|taycha|
+Ibu, surgaku|indonezcha|
+Mama, pepo yangu|suaxilicha|
+মা, আমার জান্নাত|bengalcha|
+அம்மா, என் சொர்க்கம்|tamilcha|
+Ээж минь, миний диваажин|mo‘g‘ulcha|
+Nënë, parajsa ime|albancha|`.split('\n').map(l=>l.split('|'));
+const MUSIC='music.mp3'; // musiqa fayli shu yerga yoziladi
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fams=['Noto Serif Georgian','Noto Serif Armenian','Noto Serif Hebrew','Noto Naskh Arabic:700','Noto Serif Devanagari','Noto Serif Bengali','Noto Serif Tamil','Noto Serif Thai','Noto Serif KR:900','Noto Serif JP:900','Noto Serif SC:900'];
+D.push(['Gulbahor onam','','']);
+const chars=[...new Set(D.map(d=>d[0]).join('')+'Gulbahor onam sizga bir gapim bor Ochish Siz hayotimning bahorisiz Jannat onalar oyog‘i ostida Istalgan so‘zga teging\u0bc6\u0bc7\u0bbe')].join('');
+$('gf').href='https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,600&family=Noto+Serif+Display:ital,wght@1,600&'+fams.map(f=>{const[n,w]=f.split(':');return'family='+n.replace(/ /g,'+')+':wght@'+(w||800)}).join('&')+'&display=swap&text='+encodeURIComponent(chars);
+const f2=document.createElement('link');f2.rel='stylesheet';f2.href='https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap';document.head.append(f2);
+const IT=w=>/^[\u0000-\u052f\u1e00-\u1fff\u2018\u2019 ]+$/.test(w);
+const FAM=getComputedStyle($('name')).fontFamily,rnd=(a,b)=>a+Math.random()*(b-a);
+
+// every word is painted once per colour, then stamped many times
+const COL=['#ffffff','#ffc2d4','#ff7da0','#ff3d6e','#ffd68a'];let pics=[];
+function paint(){pics=D.map(([w])=>COL.map(col=>{const c=document.createElement('canvas'),g=c.getContext('2d'),f=(IT(w)?'italic 600 66px ':'700 50px ')+FAM;g.font=f;
+ c.width=Math.ceil(g.measureText(w).width)+28;c.height=92;g.font=f;g.fillStyle=col;g.textBaseline='middle';g.fillText(w,14,48);return c}))}
+
+const cv=$('c'),g=cv.getContext('2d');let W,H,R,CX,CY,Q;
+function size(){const q=Q=Math.min(devicePixelRatio||1,2);W=$('stage').clientWidth;H=$('stage').clientHeight;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);
+ const free=H-$('foot').offsetHeight,room=W-(parseFloat(getComputedStyle($('stage')).getPropertyValue('--side'))||0);CX=room/2;CY=Math.max(free/2,80);R=Math.min(room*.43,free*.45,430);$('stage').style.setProperty('--cy',CY+'px')}
+const N=innerWidth<700?620:860,A=[];
+// free width of the heart at height y, so that whole words stay inside its outline
+const O=[];for(let i=0;i<=240;i++){const t=i/120*Math.PI;O.push([Math.sin(t)**3,(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16+.12])}
+function gaps(y){const x=[];for(let i=0;i<240;i++){const a=O[i],b=O[i+1];if((a[1]<=y)!==(b[1]<=y))x.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))}x.sort((a,b)=>a-b);const s=[];for(let i=0;i+1<x.length;i+=2)s.push([x[i],x[i+1]]);return s}
+function inHeart(asp,z){for(;;){const y=rnd(-.92,.86),h=.092*z,x=rnd(-1,1),fit=q=>gaps(q).find(s=>x>s[0]&&x<s[1]);const a=fit(y-h/2),b=fit(y+h/2);if(!a||!b)continue;
+ const l=Math.max(a[0],b[0]),m=Math.min(a[1],b[1]),k=Math.min(1,(m-l)/(asp*h));if(k<.35)continue;const e=asp*h*k/2,X=Math.max(l+e,Math.min(m-e,x)),mid=(l+m)/2,half=(m-l)/2,u=Math.max(-1,Math.min(1,(x-mid)/half)),back=Math.random()<.5,ph=Math.asin(u*.98);
+ return[[X,y,(back?-1:1)*Math.min(.52,half*.95+.05)*Math.sqrt(1-u*u)],k,back?Math.PI-ph:ph]}}
+// a mother in a hijab: a turned figure, no face drawn, only a soft light where it would be
+const BODY=[[1,.02],[.96,.15],[.88,.25],[.75,.325],[.58,.36],[.4,.35],[.24,.325],[.1,.345],[-.02,.42],[-.14,.54],[-.28,.63],[-.5,.69],[-.75,.72],[-.97,.74]];
+const wide=y=>{for(let i=1;i<BODY.length;i++)if(y>=BODY[i][0]){const[a,p]=BODY[i-1],[b,q]=BODY[i];return q+(p-q)*(y-b)/(a-b)}return .79};
+function figure(a,i,asp){const h=.092*a.z*asp;for(;;){const y=i%2?rnd(-.93,.1):rnd(.02,.95),w=wide(y),ph=rnd(-Math.PI,Math.PI);if(Math.random()>w/.8+.12)continue;
+ const x=w*Math.sin(ph),front=Math.cos(ph)>0,fx=x/.2,fy=(y-.53)/.27,f=Math.hypot(fx,fy);if(front&&f<1.12)continue;
+ const rim=front&&f<1.42,fold=front&&Math.abs(y-(.02-.62*(x+.3)))<.06&&y<.12&&y>-.62,head=y>.12-Math.abs(x)*.5;
+ return{p:[x,y,w*(head?.86:.56)*Math.cos(ph)],ph,k:Math.min(1,(rim?.13:.24)/h),c:rim||fold?0:head?(Math.random()<.5?1:2):(Math.random()<.7?3:2)}}}
+for(let i=0;i<N;i++){const z=rnd(.75,1.25);A.push({w:i%8===0?40:i%8===4?0:i%40,c:Math.random()<.12?0:1+(Math.random()*3|0),k:rnd(1.1,3.2),z,s:1,
+  o:[rnd(0,2*Math.PI),rnd(1,1.6),rnd(.62,1.1),rnd(.1,.2)],d:[rnd(-1.9,1.9),rnd(-2.4,2.4),rnd(-1.4,1),rnd(.03,.1)],f3:[rnd(0,6.283),rnd(.45,2.6),rnd(0,9.8)],p:[0,0,0],v:[0,0],e:1})}
+// the flower: six long petals behind, six short ones in front, a golden heart; words lie along the petals
+function petal(a,i,asp){const core=i%9===0,inner=!core&&i%3===0,u=core?Math.sqrt(Math.random()):Math.random()**.75,v=rnd(-1,1),n=Math.random()*6|0;
+ const size=.092*a.z*asp,len=inner?.3:.64,k=core?Math.min(1,.16/size):Math.min(1,(inner?.2:.24)/size);
+ if(core)return{t:rnd(0,6.283),r:u*.13,k,c:4,z:.5,rot:null};
+ const rr=.2+u*len,side=v*Math.sqrt(Math.max(.02,Math.sin(Math.PI*(.05+.9*u**1.35))))*(inner?.17:.3),ax=(n+(inner?.5:0))*Math.PI/3;
+ return{t:ax+Math.atan2(side,rr),ax:Math.atan2(side,rr),r:Math.hypot(rr,side),k,c:inner?(Math.abs(v)>.75?0:1):Math.abs(v)>.86||u>.93?1:u<.45?3:2,z:(inner?.34:0)+u*u*.3,rot:1}}
+const YARN=[0,2,4,1,40],TINT={face:['#ffe2c9','#d99a80'],rim:['#ffffff','#e58aa6'],veil:['#ff86ab','#a32a59'],veil2:['#ffacc6','#b03a66'],gown:['#ff4f7d','#8a1440'],gown2:['#e02a5e','#6d0c32']};
+let tiles=[],woven=0;
+function weave(){const cut=YARN.map(w=>{const c=document.createElement('canvas').getContext('2d'),f=(IT(D[w][0])?'italic 600':'700')+' 64px '+FAM;c.font=f;const m=c.measureText(D[w][0]);return{f,x:m.actualBoundingBoxLeft+3,W:Math.ceil(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)+6,u:m.actualBoundingBoxAscent+3,H:Math.ceil(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)+6}}),dye={};
+ const cloth=(n,c)=>dye[n+c]||(dye[n+c]=(()=>{const m=cut[n],e=document.createElement('canvas');e.width=m.W;e.height=m.H;const q=e.getContext('2d');q.font=m.f;q.fillStyle=q.strokeStyle=c;q.lineWidth=2.4;q.lineJoin='round';q.fillText(D[YARN[n]][0],m.x,m.u);q.strokeText(D[YARN[n]][0],m.x,m.u);return e})());
+ tiles=[];const h=.062,step=.05;let n=0;
+ for(const deep of[1,0])for(let y=-.95+(deep?step/2:0);y<.965;y+=step){const w=wide(y),part=[],fy=(y-.52)/.27,gap=.022/w;
+  if(Math.abs(fy)<.97){const half=.205*Math.sqrt(1-fy*fy)*(fy<0?1+.16*fy:1),pf=Math.asin(Math.min(.95,half/w));part.push([-pf,pf,'face'],[pf+gap*1.8,Math.PI,'veil'],[-Math.PI,-pf-gap*1.8,'veil'])}
+  else{const x=(.06-y)/.75-.34,u=x/w;if(y<.2&&Math.abs(u)<.97){const q=Math.asin(u);part.push([-Math.PI,q-gap,y>-.1?'veil':'gown2'],[q+gap,Math.PI,'veil2'])}else part.push([-Math.PI,Math.PI,y>.2?'veil':y>-.3?'veil2':'gown2'])}
+  for(const[a,b,k]of part){const len=(b-a)*w;let sum=0,row=[];if(k==='face')n=(Math.round((y+1)/step)*2+deep)%5;do{const c=(n=(n+1)%5,k==='rim'?0:n),v=cut[c].W/cut[c].H*h*.78;row.push([c,v]);sum+=v}while(sum<len*.92&&k!=='rim');
+   if(row.length>1&&sum-len>row.at(-1)[1]*.5)sum-=row.pop()[1];let p=a;for(const[c,v]of row){const q=p+(b-a)*v/sum;tiles.push({a:p,b:q,y,w,d:w*(y>.12?.86:.56),im:cloth(c,TINT[k][deep]),deep,rim:k==='rim',ox:0,oy:0,vx:0,vy:0,r:Math.random()});p=q-(deep?0:.004)}}}}
+function drawMother(t,dt,cs,sn){const on=mode==='mother';woven+=((on&&t-born>1.1?1:0)-woven)*Math.min(1,dt*(on?1.1:4));if(woven<.01)return;const B=R*.92,sway=bend+(calm?0:.02*Math.sin(t*1.3)),al=Math.atan2(sn,cs);
+ for(const T of tiles){T.vx+=(-T.ox*46-T.vx*4.5)*dt;T.vy+=(-T.oy*46-T.vy*4.5)*dt;T.ox+=T.vx*dt;T.oy+=T.vy*dt;const face=Math.cos((T.a+T.b)/2+al);if(face<.03)continue;
+  const X=q=>{const x=T.w*Math.sin(q),z=T.d*Math.cos(q),X=x*cs+z*sn,Z=z*cs-x*sn;return X*3.4/(3.4-Z*.5)},x1=X(T.a),x2=X(T.b);if(x2-x1<.004)continue;
+  const y=T.y+(calm?0:.008*Math.sin(t*1.9)*(1-T.y)),hh=.062*B;T.x=CX+(x1+x2)/2*B+(sway*(y+1)+T.ox)*R;T.Y=CY-(y+T.oy)*B;
+  g.globalAlpha=Math.max(0,Math.min(1,woven*1.7-T.r*.7))*(T.deep?.95:1)*Math.min(1,.42+face*.75);g.drawImage(T.im,T.x-(x2-x1)*B/2,T.Y-hh/2,(x2-x1)*B,hh)}}
+function mould(){weave();A.forEach((a,i)=>{const m=pics[a.w][0],asp=m.width/m.height;[a.h,a.f,a.n]=inHeart(asp,a.z);a.g=petal(a,i,asp);a.m=figure(a,i,asp)})}
+// loose petals that fall through the picture
+const LEAF=Array.from({length:innerWidth<700?22:38},()=>({x:Math.random(),y:Math.random(),v:rnd(.045,.1),s:rnd(7,17),a:rnd(0,6.283),w:rnd(.5,1.4),c:['#ff9dba','#ff6f97','#ffd3e0'][Math.random()*3|0]}));let rain=0;
+function leaves(t,dt){const want={heart:.35,flower:1,fly:.35,name:1,mother:.7}[mode]||0;rain+=(want-rain)*Math.min(1,dt*.8);if(rain<.02||calm)return;
+ LEAF.forEach((l,i)=>{l.y+=l.v*dt;if(l.y>1.06){l.y=-.06;l.x=Math.random()}const q=l.a+t*l.w,x=l.x*W+Math.sin(q)*26,y=l.y*H,f=.35+.65*Math.abs(Math.cos(q*1.3)),c=Math.cos(q),n=Math.sin(q);
+  g.setTransform(Q*c*f,Q*n*f,-Q*n,Q*c,Q*x,Q*y);g.globalAlpha=rain*(i%3?.55:.85);g.fillStyle=l.c;const z=l.s;g.beginPath();g.moveTo(0,z);g.bezierCurveTo(-z*1.1,z*.1,-z*.7,-z,0,-z*.72);g.bezierCurveTo(z*.7,-z,z*1.1,z*.1,0,z);g.fill()});
+ g.setTransform(Q,0,0,Q,0,0)}
+let born=0,boom=-9,fin=false,near=null,cam=0,look=null,kick=0,bend=0;
+const solid=()=>mode==='heart'||mode==='mother';
+const MAIN=[0,2,4,1];let tell=0,yaw=0,mode='drift',spin=0,turn=0,last=0,t0=0,pick=0,next=0,flip=0,held=null,order=[...A];
+function target(a,t,cs,sn){
+ if(mode==='heart'){const b=calm?1:1+.045*Math.max(0,Math.sin(t*4.4))**6,[x,y,z]=a.h;return[(x*cs+z*sn)*b,y*b,(z*cs-x*sn)*b]}
+ if(mode==='mother'){const[x,y,z]=a.m.p,sway=(bend+(calm?0:.02*Math.sin(t*1.3)))*(y+1);return[(x*cs+z*sn)*.92+sway,y*.92+(calm?0:.008*Math.sin(t*1.9)*(1-y)),(z*cs-x*sn)*.92]}
+ if(mode==='name'){const q=a.o[0]+(calm?0:t*a.o[3]),x=Math.cos(q)*a.o[1],z=Math.sin(q+1)*.6;return[x*cs+z*sn*.6,Math.sin(q)*a.o[2],z*cs-x*sn*.6]}
+ if(mode==='spark')return[Math.cos(a.o[0]+t*5)*.03,Math.sin(a.o[0]+t*5)*.03,0];
+ if(mode==='flower'){const f=a.g,b=calm?1:1-(1-Math.min(1,Math.max(0,(t-born-(f.rot?0:.2))/4.5)))**3,q=f.t+(calm?0:(t-born)*.1)-(1-b)*1.6,d=f.r*(.12+.88*b)*(1+.02*Math.sin(t*1.6));a.q=q-(f.ax||0);
+  const x=Math.cos(q)*d,z=f.z*(1.5-b*.8)-.2;return[x*cs+z*sn,Math.sin(q)*d*.97,z*cs-x*sn]}
+ if(mode==='fly'){const[q,d,z]=a.f3;return[Math.cos(q)*d,Math.sin(q)*d,-7+(z+(calm?0:t*1.25))%9.8]}
+ const y=(a.d[1]+(calm?0:t*a.d[3])+2.4)%4.8-2.4;return[a.d[0],y,a.d[2]]}
+function frame(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;
+ if(mode==='heart'){if(near){const d=-near.n-yaw;turn+=(d-2*Math.PI*Math.round(d/2/Math.PI))*Math.min(1,dt*3.5)}else if(!calm&&!held)turn+=dt*.45}
+ else if(!calm&&!held){spin+=dt;turn-=2*Math.PI*Math.round(turn/2/Math.PI);turn*=1-dt*.7}
+ kick+=(-bend*60-kick*3.2)*dt;bend+=kick*dt;cam+=((near?1:0)-cam)*(calm?1:Math.min(1,dt*3));if(near)flip+=dt;
+ const an=mode==='heart'?turn:Math.sin(spin*.7)*(mode==='mother'?.42:.38)+turn;yaw=an;const cs=Math.cos(an),sn=Math.sin(an);
+ if(mode!=='drift'){if(t>next){if(mode==='fly'){next=t+2.5;big()}else{next=t+3;if((mode==='heart'&&!fin||mode==='name')&&!near)show(MAIN[tell=(tell+1)%4])}}if(t>flip&&!held)go(t)}
+ g.clearRect(0,0,W,H);
+ for(const a of A){const q=target(a,t,cs,sn),e=calm?1:1-Math.exp(-dt*a.k*(mode==='spark'?4:mode==='heart'?1.5:mode==='flower'?1.4:1)*1.6);
+  if(mode==='drift'&&Math.abs(q[1]-a.p[1])>3||mode==='fly'&&a.p[2]-q[2]>5)a.p=q;else for(let j=0;j<3;j++)a.p[j]+=(q[j]-a.p[j])*e;
+  a.s+=((mode==='heart'?a.f:mode==='mother'?a.m.k:mode==='flower'?a.g.k:mode==='spark'?.3:1)-a.s)*e;
+  {let w=0;if(mode==='flower'&&a.g.rot){w=-a.q;w-=Math.PI*Math.round(w/Math.PI)}let d=w-(a.r||0);if(mode==='flower')d-=Math.PI*Math.round(d/Math.PI);a.r=(a.r||0)+d*e}
+  a.p[0]+=a.v[0]*dt;a.p[1]+=a.v[1]*dt;a.v[0]*=1-dt*3;a.v[1]*=1-dt*3}
+ order.sort((a,b)=>a.p[2]-b.p[2]);
+ // the camera moves up to the touched word and back again
+ const fs=look?3.4/(3.4-look.p[2]):1,F=look?[look.p[0]*fs*cam,look.p[1]*fs*cam]:[0,0],M=1+cam*2.7;
+
+ for(const a of order){const s=3.4/(3.4-a.p[2]),face=solid()?Math.cos((mode==='heart'?a.n:a.m.ph)+yaw):1;a.e+=(face-a.e)*Math.min(1,dt*6);
+  const lit=near?false:(mode==='heart'&&!fin||mode==='name')&&a.w===pick,im=pics[a.w][lit?0:mode==='flower'?a.g.c:mode==='mother'?a.m.c:a.c],h=R*(mode==='drift'?.12:.092)*a.z*a.s*s*1.15*M,w=im.width/im.height*h*(solid()?Math.max(.28,Math.abs(a.e)):1);
+  a.x=CX+(a.p[0]*s-F[0])*R*M;a.y=CY-(a.p[1]*s-F[1])*R*M;a.b=w;if(cam>.02&&(a.x+w/2<0||a.x-w/2>W||a.y+h<0||a.y-h>H))continue;
+  if(mode==='fly'&&(a.x+w/2<0||a.x-w/2>W||a.y+h<0||a.y-h>H))continue;
+  g.globalAlpha=lit?1:mode==='fly'?Math.max(0,Math.min(.8,(a.p[2]+7)*.22,(2.75-a.p[2])*.55)):solid()?(near?1-cam*.62:1)*(mode==='mother'?Math.max(0,1-woven*1.6):1)*Math.max(mode==='mother'?0:.1,Math.min(1,.3+a.e*.85)):Math.max(.12,Math.min(1,(mode==='drift'?.42:.62)+a.p[2]*.6));if(Math.abs(a.r)>.01){const c=Math.cos(a.r),n=Math.sin(a.r);g.setTransform(Q*c,Q*n,-Q*n,Q*c,Q*a.x,Q*a.y);g.drawImage(im,-w/2,-h/2,w,h);g.setTransform(Q,0,0,Q,0,0)}else g.drawImage(im,a.x-w/2,a.y-h/2,w,h)}
+ drawMother(t,dt,cs,sn);
+ if(look&&cam>.05){const a=look,h=R*.092*a.z*a.s*fs*1.15*M,z=Math.max(h*.72,26*cam);g.globalAlpha=cam;g.fillStyle='#fff';g.font=(IT(D[a.w][0])?'italic 600 ':'700 ')+Math.min(z,W*.9/Math.max(1,pics[a.w][0].width/66))+'px '+FAM;g.textAlign='center';g.textBaseline='middle';g.shadowColor='#42041d';g.shadowBlur=18;g.fillText(D[a.w][0],a.x,a.y);g.shadowBlur=0;g.textAlign='start'}
+ if(!near&&cam<.02)look=null;
+ // the gathered light, then its burst
+ const glow=(rad,al,c)=>{const l=g.createRadialGradient(CX,CY,0,CX,CY,rad);l.addColorStop(0,c);l.addColorStop(1,c+'00');g.globalAlpha=al;g.fillStyle=l;g.fillRect(0,0,W,H)};
+ if(mode==='spark')glow(R*(.25+.35*Math.min(1,(t-born)/1.3)),Math.min(1,(t-born)/1.1),'#fff1f5');
+ const bt=t-boom;if(bt<1&&!calm)glow(R*(.6+bt*2),.9-bt*.9,'#ffdbe6');
+ if(bt<1.6&&!calm){g.globalAlpha=.8-bt*.5;g.strokeStyle='#ffc2d4';g.lineWidth=3*(1.65-bt);g.beginPath();g.arc(CX,CY,R*bt*1.7,0,6.283);g.stroke()}
+ if(mode==='flower')glow(R*.34,.3*Math.min(1,(t-born)/2),'#ffd68a');
+ leaves(t,dt);g.globalAlpha=1
+ requestAnimationFrame(frame)}
+// heart, then a flight through the words one by one, then the name, and round again
+const PLAN={spark:['heart',15],heart:['flower',13],flower:['fly',11],fly:['name',10],name:['mother',17],mother:['heart',1e9]};let word=0,swap;
+function go(t,m){let len=12;if(m==='fly')word=0;if(!m)[m,len]=PLAN[mode];if(mode==='spark'&&m==='heart'){boom=t;if(!calm)for(const a of A){const q=rnd(0,6.283),d=rnd(1.5,6.5);a.v=[Math.cos(q)*d,Math.sin(q)*d]}}
+ mode=m;born=t;flip=t+len;if(m==='spark')flip=t+(calm?0:1.35);if(m==='flower')$('say').innerHTML='<b class="it">Siz hayotimning bahorisiz</b>';if(mode==='mother')$('say').innerHTML='<b class="it">Jannat onalar oyog‘i ostida</b>';
+ if(m==='heart'){near=null;if(len>1e6){fin=true;$('say').innerHTML='<b class="it">Istalgan so‘zga teging</b>'}else{tell=0;show(0)}}next=t+(m==='fly'?.9:3);
+ $('name').classList.toggle('on',m==='name');$('stage').classList.toggle('fly',m==='fly');if(m!=='fly'){clearTimeout(swap);$('big').classList.remove('on')}}
+function big(){const[w,l]=D[MAIN[word]];word=(word+1)%4;$('big').classList.remove('on');clearTimeout(swap);
+ swap=setTimeout(()=>{if(mode!=='fly')return;$('big').innerHTML=`<b${IT(w)?' class="it"':''}><bdi>${w}</bdi></b><span>${l}</span>`;$('big').classList.add('on')},450)}
+function show(i){pick=i;const[w,l,r]=D[i];$('say').innerHTML=`<b${IT(w)?' class="it"':''}><bdi>${w}</bdi></b><span>${l}${r?`, o‘qilishi “${r}”`:''}</span>`}
+
+cv.addEventListener('pointerdown',e=>{held={x:e.clientX,y:e.clientY,t:turn,m:0};try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener('pointermove',e=>{if(held){held.m=Math.max(held.m,Math.hypot(e.clientX-held.x,e.clientY-held.y));turn=held.t+(e.clientX-held.x)/130}});
+cv.addEventListener('pointercancel',()=>held=null);
+cv.addEventListener('pointerup',e=>{const tap=held&&held.m<8;held=null;if(!tap||mode==='drift')return;if(mode==='fly'){next=last+3;big();return}if(mode==='spark')return;if(near){near=null;if(fin)$('say').innerHTML='<b class="it">Istalgan so‘zga teging</b>';return}
+ const b=$('stage').getBoundingClientRect(),x=e.clientX-b.x,y=e.clientY-b.y;let best=null,bd=60;
+ for(const a of order){const d=Math.hypot(Math.max(0,Math.abs(a.x-x)-a.b/2),a.y-y)-a.p[2]*8+(mode==='heart'&&a.e<.25?99:0);if(d<=bd){bd=d;best=a}}
+ if(best&&mode==='heart'){near=look=best;show(best.w);next=last+4;return}
+ if(mode==='mother'){kick+=x<CX?1.1:-1.1;if(!calm)for(const T of tiles){if(T.x===undefined)continue;const dx=(T.x-x)/R,dy=(y-T.Y)/R,d=Math.hypot(dx,dy)+.05;if(d<.6){const f=1.5*(1-d/.65)/d;T.vx+=dx*f;T.vy+=dy*f}}}if(best&&mode==='name'){show(best.w);next=last+5}
+ if(!calm)for(const a of A){const dx=(a.x-x)/R,dy=(y-a.y)/R,d=Math.hypot(dx,dy)+.08;if(d<.9){const f=1.5*(1-d/.98)/d;a.v[0]+=dx*f*2;a.v[1]+=dy*f*2}}});
+
+const au=$('au');if(MUSIC){au.src=MUSIC;au.addEventListener('play',()=>$('snd').setAttribute('aria-pressed',true));au.addEventListener('pause',()=>$('snd').setAttribute('aria-pressed',false));
+ $('snd').addEventListener('click',()=>au.paused?au.play().catch(()=>{}):au.pause())}
+$('intro').addEventListener('click',()=>{if(MUSIC){$('snd').hidden=false;au.play().catch(()=>$('snd').setAttribute('aria-pressed',false))}
+go(last,'spark');$('say').innerHTML='';$('intro').classList.add('go');$('foot').classList.add('on');setTimeout(()=>$('intro').remove(),900);
+
+});
+show(0);size();paint();mould();const ro=new ResizeObserver(size);ro.observe($('stage'));ro.observe($('foot'));
+for(const a of A)a.p=target(a,0,1,0);
+requestAnimationFrame(frame);
+const ready=()=>Promise.all(['Cormorant','Noto Serif Display'].map(f=>document.fonts.load('italic 600 40px "'+f+'"',chars)).concat(fams.map(f=>document.fonts.load((f.split(':')[1]||800)+' 40px "'+f.split(':')[0]+'"',chars)))).then(()=>{paint();mould()}).catch(()=>{});
+if($('gf').sheet)ready();else $('gf').addEventListener('load',ready);
+}</script></body></html>
