@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onamning sandig‘i</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#33502f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Forum&family=Golos+Text:wght@400;500&display=swap">
+<style>
+:root{--ink:#1b1416;--anor:#6d0f22}*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;background:#2c4a2a}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:2px solid var(--anor);outline-offset:4px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#g{position:fixed;left:50%;top:50%;width:var(--s,100vmax);height:var(--s,100vmax);margin:calc(var(--s,100vmax)/-2) 0 0 calc(var(--s,100vmax)/-2);pointer-events:none}#g>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#still,#blur{opacity:0}.there #still{opacity:1;transition:opacity .8s}#c{opacity:0}.there #c{opacity:1;transition:opacity .8s}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0c1d10a0,#0c1d1058 20%,transparent 36%,transparent 84%,#0c1d1050)}
+#dark{position:fixed;inset:0;opacity:0;background:#040806e8;pointer-events:none}
+#beam{position:fixed;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from calc(180deg - var(--a)) at var(--x) var(--o),transparent 0,#fff0c878 var(--a),transparent calc(var(--a)*2),transparent 360deg);-webkit-mask-image:linear-gradient(#000,#000c calc(var(--y)*.55),transparent var(--y));mask-image:linear-gradient(#000,#000c calc(var(--y)*.55),transparent var(--y))}
+#air{position:fixed;inset:0;overflow:hidden;pointer-events:none}#air i{position:absolute;top:-4vh;width:11px;height:14px;border-radius:80% 10% 80% 60%;background:linear-gradient(140deg,#fff3f5,#f0a9bb);animation:fall 13s linear infinite}@keyframes fall{to{transform:translate(18vw,112vh) rotate(620deg) rotateX(720deg)}}
+#go{transition:opacity .45s}#go.out{opacity:0;pointer-events:none}
+.quote h1{text-transform:none;font-size:clamp(21px,6.1vw,36px);line-height:1.22}.quote p{font-size:15px}#say.quote{text-shadow:0 1px 2px #000b,0 0 14px #000a,0 0 34px #0009}
+#say{color:#fff;text-shadow:0 1px 3px #0007,0 2px 26px #0009;position:fixed;z-index:3;top:max(58px,8vh);left:24px;right:24px;text-align:center;pointer-events:none;transition:opacity .45s,transform .45s}#say.out{opacity:0;transform:translateY(10px)}
+h1,h2{font-family:Forum,Georgia,serif;font-weight:400;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(34px,10vw,46px);line-height:1.02}#say p{margin:10px auto 0;max-width:24em;color:#fff;text-wrap:balance}
+.cta{display:inline-block;background:var(--anor);color:#fff;text-decoration:none;padding:15px 34px;font-weight:500;border-radius:2px;text-align:center}.cta:hover{background:#8a1730}
+#act{position:fixed;z-index:4;left:0;right:0;bottom:max(30px,5vh);text-align:center;pointer-events:none}#act>*{pointer-events:auto}
+#last{animation:rise .9s}
+#snd{color:#fff;filter:drop-shadow(0 1px 4px #0008);position:fixed;z-index:6;top:12px;right:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}#snd svg{width:22px}#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=true] .x{display:none}
+#dots{position:fixed;inset:0;z-index:2;opacity:0;pointer-events:none;transition:opacity .6s}#dots.on{opacity:1}
+.dot{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;pointer-events:none}.on .dot{pointer-events:auto}
+.dot i{position:absolute;inset:27px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #6d0f2255,0 2px 8px #0004}.dot i::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid #fff;animation:ping 2.4s infinite}@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.7);opacity:0}}
+.dot span{position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffffff0;padding:2px 10px;font-size:14px;border-radius:2px;opacity:0;transition:opacity .25s}.dot:hover span,.dot:focus-visible span{opacity:1}
+.dot.seen i{opacity:0}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:none;color:var(--ink);overflow:hidden}dialog::backdrop{background:#f1efecd9;backdrop-filter:blur(16px)}dialog[open]{animation:rise .55s}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.close{position:absolute;z-index:9;top:12px;right:12px;width:46px;height:46px;font-size:30px;line-height:1}
+#vt{position:absolute;top:20px;left:24px;font-size:30px}
+#pile{position:absolute;inset:76px 0 100px;display:grid;place-items:center}
+.print{grid-area:1/1;margin:0;background:#fff;padding:12px 12px 0;box-shadow:0 1px 2px #0002,0 24px 60px #3a151f38;transition:transform .6s cubic-bezier(.3,1,.4,1),opacity .4s;max-width:min(90vw,840px);touch-action:pan-y}
+.print img{display:block;max-width:100%;max-height:calc(100dvh - 300px);min-height:120px;margin:auto;user-select:none}
+.print figcaption{font:24px/1.2 Forum,serif;text-align:center;padding:14px 6px 18px;width:0;min-width:100%;text-wrap:balance}
+#nav{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px}#cnt{font-variant-numeric:tabular-nums}#cnt:empty{display:none}#nx{min-width:200px}
+#letter{overflow:auto}#paper{width:min(92vw,620px);margin:76px auto 40px;background:#fff;padding:44px 32px 48px;font:500 27px/1.4 Caveat,cursive;color:#2a2230;box-shadow:0 24px 60px #3a151f38}#paper p{margin:0 0 1em}#paper p:last-child{margin:0;text-align:right}
+#nav{z-index:20}.print{min-width:min(300px,84vw)}
+@media(max-height:580px) and (min-width:600px){#pile{inset:14px 0 74px}#nav{bottom:12px}#nav .cta{padding:11px 26px}.print img{max-height:calc(100dvh - 172px)}.print figcaption{font-size:20px;padding:9px 6px 11px}}
+@media(min-aspect-ratio:105/100){#shade{background:linear-gradient(90deg,#0c1d10a8,#0c1d1060 24%,transparent 42%)}#say{left:4vw;right:auto;top:50%;translate:0 -68%;text-align:left;width:25vw}h1{font-size:clamp(28px,3.2vw,60px)}.quote h1{font-size:clamp(20px,2.05vw,40px)}.quote#say{width:33vw}#say p{margin:18px 0 0;font-size:18px}#act{left:4vw;right:auto;bottom:12vh}}
+.flat #c{display:none}.flat #dots .dot{color:var(--ink)}.flat #dots{inset:auto 0 18vh;display:grid;gap:8px;justify-content:center;grid-template-columns:repeat(2,min(170px,44vw))}.flat.open #dots{opacity:1;pointer-events:auto}.flat .dot{position:static;width:auto;height:46px;border-radius:2px;background:#fff;pointer-events:auto}.flat .dot i{display:none}.flat .dot span{position:static;opacity:1;transform:none;background:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body>
+<div id="g" aria-hidden="true"><video id="film" src="yol2.mp4" poster="kirish.jpg" muted playsinline preload="auto"></video><img id="still" src="supa.jpg" alt=""><img id="blur" src="supa-b.jpg" alt=""></div>
+<div id="shade"></div><div id="dark"></div><canvas id="c" aria-hidden="true"></canvas>
+<div id="beam" aria-hidden="true"></div>
+<div id="air" aria-hidden="true"><i style="left:4%;animation-delay:-1s;animation-duration:13s;scale:1"></i><i style="left:22%;animation-delay:-7s;animation-duration:16s;scale:0.7"></i><i style="left:38%;animation-delay:-3s;animation-duration:12s;scale:0.8"></i><i style="left:55%;animation-delay:-10s;animation-duration:17s;scale:1.1"></i><i style="left:68%;animation-delay:-5s;animation-duration:14s;scale:0.6"></i><i style="left:83%;animation-delay:-8s;animation-duration:12s;scale:0.9"></i><i style="left:-8%;animation-delay:-4s;animation-duration:15s;scale:1.2"></i></div>
+<div id="say" aria-live="polite"><h1>Onam<br>bog‘i</h1><p>Shu yo‘ldan yuring. Oxirida sizga bir sandiq bor.</p></div>
+<div id="dots"></div>
+<div id="act"><button id="go" class="cta">Yo‘lga chiqamiz</button><a id="last" class="cta" hidden href="https://n8navigeight-rgb.github.io/onam/" target="_blank" rel="noopener">Yuragimni ochish</a></div>
+<button id="snd" hidden aria-pressed="true" aria-label="Musiqa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="m17 10 4 4m0-4-4 4"/></svg></button>
+<dialog id="view" aria-labelledby="vt"><h2 id="vt"></h2><button class="close" aria-label="Yopish">×</button><div id="pile"></div><div id="nav"><span id="cnt"></span><button id="nx" class="cta"></button></div></dialog>
+<dialog id="letter" aria-label="Xat"><button class="close" aria-label="Yopish">×</button><div id="paper">
+<p>Onajon,</p><p>Bu sandiqqa oltin ham, kumush ham solmadim. Birga o‘tgan kunlarimizni soldim.</p><p>Ko‘p gapni vaqtida aytolmaganman, shuning uchun yozib qo‘ydim: qilgan duolaringiz uchun, kutgan kechalaringiz uchun, bizni deb charchagan kunlaringiz uchun rahmat.</p><p>Sog‘ bo‘ling, kuling, doim yonimizda bo‘ling. Bizga boshqa boylik kerak emas.</p><p>Farzandingiz</p></div></dialog>
+<audio id="au" src="music.mp3" loop preload="auto"></audio>
+<script src="app.js"></script></body></html>
